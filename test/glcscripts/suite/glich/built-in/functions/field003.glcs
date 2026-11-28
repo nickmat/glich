@@ -16,14 +16,14 @@ write @field( @error( "Test" ), null ) nl;
 
 /*[OUTPUT]
 
-Error file:field003 (6): Unable to convert default value.
-Error file:field003 (7): Unable to convert default value.
-Error file:field003 (8): Unable to convert default value.
-Error file:field003 (9): Variable "This" not found.
-Error file:field003 (10): Unable to convert default value.
-Error file:field003 (11): Field overflow.
-Error file:field003 (12): Unable to convert default value.
-Error file:field003 (13): Unable to convert default value.
-Error file:field003 (14): Test
+Error file:field003 (6): Invalid @field default value.
+Error file:field003 (7): Invalid @field default value.
+Error file:field003 (8): Invalid @field default value.
+Error file:field003 (9): Invalid @field default value.
+Error file:field003 (10): Invalid @field default value.
+Error file:field003 (11): Invalid @field default value.
+Error file:field003 (12): Invalid @field default value.
+Error file:field003 (13): Invalid @field default value.
+Error file:field003 (14): Invalid @field default value.
 
 [OUTPUT]*/

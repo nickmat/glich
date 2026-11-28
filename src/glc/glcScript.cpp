@@ -1972,7 +1972,7 @@ SValue Script::at_field()
         if( args.size() > 1 ) {
             field = args[1].get_field( success );
             if( !success ) {
-                err_message = "Unable to convert default value.";
+                return SValue::create_error( "Invalid @field default value." );
             }
         }
         if( !success ) {
