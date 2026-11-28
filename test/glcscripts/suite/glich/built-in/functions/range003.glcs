@@ -18,14 +18,14 @@ write @range( ?, ? ) nl;
 
 /*[OUTPUT]
 
-Error file:range003 (9): Unable to convert @range default value.
-Error file:range003 (10): Unable to convert @range default value.
-Error file:range003 (11): Unable to convert @range default value.
-Error file:range003 (12): Unable to convert @range default value.
-Error file:range003 (13): Unable to convert @range default value.
-Error file:range003 (14): Unable to convert @range default value.
-Error file:range003 (15): Unable to convert @range default value.
-Error file:range003 (16): Unable to convert @range default value.
-Error file:range003 (17): Unable to convert @range default value.
+Error file:range003 (9): Invalid @range default value.
+Error file:range003 (10): Invalid @range default value.
+Error file:range003 (11): Invalid @range default value.
+Error file:range003 (12): Invalid @range default value.
+Error file:range003 (13): Invalid @range default value.
+Error file:range003 (14): Invalid @range default value.
+Error file:range003 (15): Invalid @range default value.
+Error file:range003 (16): Invalid @range default value.
+Error file:range003 (17): Invalid @range default value.
 
 [OUTPUT]*/

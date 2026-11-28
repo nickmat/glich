@@ -41,12 +41,12 @@ write @range( @error( "Test" ) ) nl;
 123..321, range
 123..321, range
 
-Error file:range001 (21): @range cannot convert to a valid range.
-Error file:range001 (22): @range cannot convert to a valid range.
-Error file:range001 (23): @range cannot convert to a valid range.
-Error file:range001 (24): @range cannot convert to a valid range.
+Error file:range001 (21): Invalid @range argument.
+Error file:range001 (22): Invalid @range argument.
+Error file:range001 (23): Invalid @range argument.
+Error file:range001 (24): Invalid @range argument.
 Error file:range001 (25): Variable "This" not found.
-Error file:range001 (26): @range cannot convert to a valid range.
+Error file:range001 (26): Invalid @range argument.
 Error file:range001 (27): Field overflow.
 Error file:range001 (28): Field overflow.
 Error file:range001 (29): Invalid range.
