@@ -2044,28 +2044,47 @@ SValue Script::at_rlist()
 {
     SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
-        return SValue::create_error( "Function @rlist requires one argument." );
-    }
-    SValue value = evaluate_arg( args[0] );
-    if( value.is_error() ) {
-        return value;
+        return SValue::create_error( "@rlist requires one or two arguments." );
     }
     RList rlist;
+    Field fld = f_invalid;
     bool success = false;
+    bool is_error = false;
+    const char* err_message = "Invalid @rlist argument.";
+    SValue value = evaluate_arg( args[0] );
     rlist = value.get_rlist( success );
+    switch( value.type() )
+    {
+    case SValue::Type::rlist:
+        return value;
+    case SValue::Type::Number:
+        fld = value.get_field_from_num( success );
+        if( !success ) {
+            err_message = "Field overflow.";
+            break;
+        }
+        [[fallthrough]];
+    case SValue::Type::field:
+    case SValue::Type::range:
+        rlist = value.get_rlist( success );
+        break;
+    case SValue::Type::Error:
+        is_error = true;
+        break;
+    }
     if( !success ) {
         if( args.size() > 1 ) {
             rlist = args[1].get_rlist( success );
+            if( !success ) {
+                return SValue::create_error( "Invalid @rlist default value." );
+            }
         }
         if( !success ) {
-            rlist = RList();
+            if( is_error ) {
+                return value;
+            }
+            return SValue::create_error( err_message );
         }
-    }
-    if( !success && args.size() > 1 ) {
-        rlist = args[1].get_rlist( success );
-    }
-    if( !success ) {
-        return SValue::create_error( "Function @rlist cannot convert argument to a valid rlist." );
     }
     return SValue( rlist );
 }
