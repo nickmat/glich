@@ -1,51 +1,49 @@
-// number001.glcs - @number( value ) // convert value to number.
+// number002.glcs - @number( value, 1 ) // convert value to number with default argument.
 
+// Test using default argument.
 write nl;
+write @number( null, 1 ) nl;
+write @number( true, 1 ) nl;
+write @number( {: 10, 11}, 1 ) nl;
+write @number( ?, 1 ) nl;
+write @number( infinity, 1 ) nl;
+write @number( 123..321, 1 ) nl;
+write @number( 1 | 123..321, 1 ) nl;
+write @number( "This is a test", 1 ) nl;
+write @number( @error( "Test error." ), 1 ) nl;
 
-let a = null;
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-a = "321";
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-a = true;
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-a = 123n;
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-a = 345f;
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-a = 1.8;
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-a = 10 .. 10;
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-// Note, RLists are automatically well formed and demoted.
-a = 199 | 199 .. 199;
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-a = {:,11};
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-a = @error( "Test" );
-let v = @number( a, 1 );
-write v, @type( a ), @type( v ) nl;
-
+// Test using default argument with invalid default value.
+write nl;
+write @number( null, ? ) nl;
+write @number( true, ? ) nl;
+write @number( {: 10, 11}, ? ) nl;
+write @number( ?, ? ) nl;
+write @number( infinity, ? ) nl;
+write @number( 123..321, ? ) nl;
+write @number( 1 | 123..321, ? ) nl;
+write @number( "This is a test", ? ) nl;
+write @number( @error( "Test error." ), ? ) nl;
 
 /*[OUTPUT]
 
-1, null, number
-321, string, number
-1, bool, number
-123, number, number
-345, field, number
-2, float, number
-10, range, number
-199, field, number
-1, object, number
-1, error, number
+1
+1
+1
+1
+1
+1
+1
+1
+1
+
+Error file:number002 (17): Invalid @number default value.
+Error file:number002 (18): Invalid @number default value.
+Error file:number002 (19): Invalid @number default value.
+Error file:number002 (20): Invalid @number default value.
+Error file:number002 (21): Invalid @number default value.
+Error file:number002 (22): Invalid @number default value.
+Error file:number002 (23): Invalid @number default value.
+Error file:number002 (24): Invalid @number default value.
+Error file:number002 (25): Invalid @number default value.
 
 [OUTPUT]*/

@@ -2093,40 +2093,43 @@ SValue Script::at_number()
 {
     SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
-        return SValue::create_error( "Function @number requires one argument." );
+        return SValue::create_error( "@number requires one or two arguments." );
     }
 
     Num number = 0;
+    Field fld = f_invalid;
     bool success = false;
-    SValue value = (args[0].type() == SValue::Type::String) ? glc().evaluate( args[0].get_str() ) : args[0];
+    bool is_error = false;
+    const char* err_message = "Invalid @number argument.";
+    SValue value = evaluate_arg( args[0] );
     switch( value.type() )
     {
-    case SValue::Type::field:
-        number = field_to_num( args[0].get_field(), success );
-        break;
     case SValue::Type::Number:
         return value;
+    case SValue::Type::field:
     case SValue::Type::range:
     case SValue::Type::rlist:
-    {
-        Field field = value.get_field( success );
-        if( success ) {
-            number = field_to_num( field, success );
-        }
-    }
+        number = value.get_number( success );
         break;
     case SValue::Type::Float:
         number = std::round( value.get_float( success ) );
         break;
-    default:
+    case SValue::Type::Error:
+        is_error = true;
         break;
     }
     if( !success ) {
         if( args.size() > 1 ) {
             number = args[1].get_number( success );
+            if( !success ) {
+                return SValue::create_error( "Invalid @number default value." );
+            }
         }
         if( !success ) {
-            number = 0;
+            if( is_error ) {
+                return value;
+            }
+            return SValue::create_error( err_message );
         }
     }
     value.set_number( number );

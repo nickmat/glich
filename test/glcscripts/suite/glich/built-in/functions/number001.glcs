@@ -1,51 +1,51 @@
 // number001.glcs - @number( value ) // convert value to number.
 
-write nl;
+let mf = @number( max_field );
+let bn = mf * mf;
 
-let a = null;
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
-a = "321";
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
-a = true;
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
-a = 123n;
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
-a = 345f;
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
-a = 1.8;
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
-a = 10 .. 10;
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
-// Note, RLists are automatically well formed and demoted.
-a = 199 | 199 .. 199;
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
-a = {:,11};
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
-a = @error( "Test" );
-let v = @number( a );
-write v, @type( a ), @type( v ) nl;
+// Test @number conversion of various types.
+write nl;
+write @number( bn ), @type(@number( bn )) nl;
+write @number( -bn ), @type(@number( -bn )) nl;
+write @number( "123" ), @type(@number( "123" )) nl;
+write @number( "11+1..13-1" ), @type(@number( "11+1..13-1" )) nl;
+write @number( 123n ), @type(@number( 123n )) nl;
+write @number( 123.456 ), @type(@number( 123.456 )) nl;
+write @number( @range( 123..123 ) ), @type(@number( @range( 123..123 ) )) nl;
+write @number( @rlist( 123..123 ) ), @type(@number( @rlist( 123..123 ) )) nl;
+
+// Test invalid @number conversion of various types.
+write nl;
+write @number( null ) nl;
+write @number( true ) nl;
+write @number( {: 10, 11} ) nl;
+write @number( ? ) nl;
+write @number( infinity ) nl;
+write @number( 123..321 ) nl;
+write @number( 1 | 123..321 ) nl;
+write @number( "This is a test" ) nl;
+write @number( @error( "Test error." ) ) nl;
 
 
 /*[OUTPUT]
 
-0, null, number
-321, string, number
-0, bool, number
-123, number, number
-345, field, number
-2, float, number
-10, range, number
-199, field, number
-0, object, number
-0, error, number
+4611686001247518736, number
+-4611686001247518736, number
+123, number
+12, number
+123, number
+123, number
+123, number
+123, number
+
+Error file:number001 (19): Invalid @number argument.
+Error file:number001 (20): Invalid @number argument.
+Error file:number001 (21): Invalid @number argument.
+Error file:number001 (22): Invalid @number argument.
+Error file:number001 (23): Invalid @number argument.
+Error file:number001 (24): Invalid @number argument.
+Error file:number001 (25): Invalid @number argument.
+Error file:number001 (26): Variable "This" not found.
+Error file:number001 (27): Test error.
 
 [OUTPUT]*/
