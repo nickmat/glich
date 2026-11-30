@@ -1,51 +1,50 @@
 // float001.glcs - @float( value ) // convert value to float.
 
-write nl;
+let mf = @number( max_field );
+let bn = mf * mf;
 
-let a = null;
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
-a = "321";
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
-a = true;
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
-a = 123n;
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
-a = 345f;
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
-a = 1.2;
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
-a = 10 .. 10;
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
-// Note, RLists are automatically well formed and demoted.
-a = 199 | 199 .. 199;
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
-a = {:,11};
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
-a = @error( "Test" );
-let v = @float( a );
-write v, @type( a ), @type( v ) nl;
+
+// Valid @float conversion of various types.
+write nl;
+write @float( 12.3 ), @type( @float( 12.3 ) ) nl;
+write @float( bn ), @type( @float( bn ) ) nl;
+write @float( max_field ), @type( @float( max_field ) ) nl;
+write @float( +infinity ), @type( @float( +infinity ) ) nl;
+write @float( ? ), @type( @float( ? ) ) nl;
+write @float( "12.3" ), @type( @float( "12.3" ) ) nl;
+write @float( "12.3 * -5" ), @type( @float( "12.3 * -5" ) ) nl;
+write @float( @range( 123 ) ), @type( @float( @range( 123 ) ) ) nl;
+write @float( @rlist( 123 ) ), @type( @float( @rlist( 123 ) ) ) nl;
+
+// Invalid @float conversion of various types.
+write nl;
+write @float( null ) nl;
+write @float( true ) nl;
+write @float( {: 10, 11} ) nl;
+write @float( 123..321 ) nl;
+write @float( 1 | 123..321 ) nl;
+write @float( "This is a test" ) nl;
+write @float( @error( "Test error." ) ) nl;
 
 
 /*[OUTPUT]
 
-nan, null, float
-321.0, string, float
-nan, bool, float
-123.0, number, float
-345.0, field, float
-1.2, float, float
-10.0, range, float
-199.0, field, float
-nan, object, float
-nan, error, float
+12.3, float
+4611686001247518720.0, float
+2147483644.0, float
+inf, float
+nan, float
+12.3, float
+-61.5, float
+123.0, float
+123.0, float
+
+Error file:float001 (21): Invalid @float argument.
+Error file:float001 (22): Invalid @float argument.
+Error file:float001 (23): Invalid @float argument.
+Error file:float001 (24): Invalid @float argument.
+Error file:float001 (25): Invalid @float argument.
+Error file:float001 (26): Variable "This" not found.
+Error file:float001 (27): Test error.
 
 [OUTPUT]*/

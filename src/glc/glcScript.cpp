@@ -2140,14 +2140,19 @@ SValue Script::at_float()
 {
     SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
-        return SValue::create_error( "Function @field requires one argument." );
+        return SValue::create_error( "@float requires one or two arguments." );
     }
 
-    double dbl = std::numeric_limits<double>::quiet_NaN();
+    double dbl = 0.0;
+    Field fld = f_invalid;
     bool success = false;
-    SValue value = (args[0].type() == SValue::Type::String) ? glc().evaluate( args[0].get_str() ) : args[0];
+    bool is_error = false;
+    const char* err_message = "Invalid @float argument.";
+    SValue value = evaluate_arg( args[0] );
     switch( value.type() )
     {
+    case SValue::Type::Float:
+        return value;
     case SValue::Type::field:
         dbl = field_to_double( value.get_field(), success );
         break;
@@ -2156,24 +2161,27 @@ SValue Script::at_float()
         break;
     case SValue::Type::range:
     case SValue::Type::rlist:
-        {
-            Field field = value.get_field( success );
-            if( success ) {
-                dbl = field_to_double( field, success );
-            }
+        fld = value.get_field( success );
+        if( success ) {
+            dbl = field_to_double( fld, success );
         }
         break;
-    case SValue::Type::Float:
-        return value;
-    default:
+    case SValue::Type::Error:
+        is_error = true;
         break;
     }
     if( !success ) {
         if( args.size() > 1 ) {
             dbl = args[1].get_any_as_float( success );
+            if( !success ) {
+                return SValue::create_error( "Invalid @float default value." );
+            }
         }
         if( !success ) {
-            dbl = std::numeric_limits<double>::quiet_NaN();
+            if( is_error ) {
+                return value;
+            }
+            return SValue::create_error( err_message );
         }
     }
     value.set_float( dbl );

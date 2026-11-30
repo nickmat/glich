@@ -1,51 +1,43 @@
-// float002.glcs - @float( value ) // convert value to float.
+// float002.glcs - @float( value, default ) // convert value to float with default.
 
+
+// Test using default argument.
 write nl;
+write @float( null, 0.0 ) nl;
+write @float( true, 0.0 ) nl;
+write @float( {: 10, 11}, 0.0 ) nl;
+write @float( 123..321, 0.0 ) nl;
+write @float( 1 | 123..321, 0.0 ) nl;
+write @float( "This is a test", 0.0 ) nl;
+write @float( @error( "Test error." ), 0.0 ) nl;
 
-let a = null;
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
-a = "321";
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
-a = true;
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
-a = 123n;
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
-a = 345f;
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
-a = 1.2;
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
-a = 10 .. 10;
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
-// Note, RLists are automatically well formed and demoted.
-a = 199 | 199 .. 199;
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
-a = {:,11};
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
-a = @error( "Test" );
-let v = @float( a, 0 );
-write v, @type( a ), @type( v ) nl;
+// Test using default argument with invalid default value.
+write nl;
+write @float( null, null ) nl;
+write @float( true, null ) nl;
+write @float( {: 10, 11}, null ) nl;
+write @float( 123..321, null ) nl;
+write @float( 1 | 123..321, null ) nl;
+write @float( "This is a test", null ) nl;
+write @float( @error( "Test error." ), null ) nl;
 
 
 /*[OUTPUT]
 
-0.0, null, float
-321.0, string, float
-0.0, bool, float
-123.0, number, float
-345.0, field, float
-1.2, float, float
-10.0, range, float
-199.0, field, float
-0.0, object, float
-0.0, error, float
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+
+Error file:float002 (16): Invalid @float default value.
+Error file:float002 (17): Invalid @float default value.
+Error file:float002 (18): Invalid @float default value.
+Error file:float002 (19): Invalid @float default value.
+Error file:float002 (20): Invalid @float default value.
+Error file:float002 (21): Invalid @float default value.
+Error file:float002 (22): Invalid @float default value.
 
 [OUTPUT]*/
