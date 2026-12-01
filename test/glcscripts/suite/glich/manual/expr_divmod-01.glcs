@@ -19,7 +19,7 @@ write 17 /% infinity nl;
 {: -7, 11}
 {: -6, 2}
 {: 7, 11}
-{: +infinity, 0}
+{: +infinity, ?}
 Error file:expr_divmod-01 (12): Cannot modulo invalid.
 Error file:expr_divmod-01 (13): Modulo by +infinity.
 

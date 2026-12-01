@@ -1488,7 +1488,7 @@ void SValue::modulus( const SValue& value )
         return;
     case f_maximum:
     case f_minimum:
-        set_field( 0 );
+        set_field( f_invalid );
         return;
     }
     set_field( fmod_e( left, right ) );

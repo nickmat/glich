@@ -16,8 +16,8 @@ Error file:divmod004 (5): Division by zero.
 Error file:divmod004 (6): Modulo by invalid.
 Error file:divmod004 (7): Cannot modulo invalid.
 Error file:divmod004 (8): Modulo by -infinity.
-{: -infinity, 0}
+{: -infinity, ?}
 Error file:divmod004 (10): Modulo by +infinity.
-{: +infinity, 0}
+{: +infinity, ?}
 
 [OUTPUT]*/

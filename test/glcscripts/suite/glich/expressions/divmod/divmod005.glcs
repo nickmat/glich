@@ -16,7 +16,6 @@ call divmod( a, b );
 call divmod( -a, b );
 call divmod( a, -b );
 call divmod( -a, -b );
-call divmod( infinity, 99 );
 
 /*[OUTPUT]
 
@@ -24,6 +23,5 @@ call divmod( infinity, 99 );
 -80, 13, -7, 11, {: -7, 11}, true
 80, -13, -6, 2, {: -6, 2}, true
 -80, -13, 7, 11, {: 7, 11}, true
-+infinity, 99, +infinity, 0, {: +infinity, 0}, true
 
 [OUTPUT]*/

@@ -17,7 +17,7 @@ write 19 % 0 nl;
 Error file:expr_mod-01 (7): Can only use modulus with numbers.
 6
 1
-0
+?
 Error file:expr_mod-01 (11): Modulo by +infinity.
 Error file:expr_mod-01 (12): Modulo by zero.
 

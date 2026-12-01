@@ -16,8 +16,8 @@ Error file:mod005 (5): Modulo by zero.
 Error file:mod005 (6): Modulo by invalid.
 Error file:mod005 (7): Cannot modulo invalid.
 Error file:mod005 (8): Modulo by -infinity.
-0
+?
 Error file:mod005 (10): Modulo by +infinity.
-0
+?
 
 [OUTPUT]*/
