@@ -1,0 +1,12 @@
+// unary_fun001.glcs Test unary function expressions.
+
+let major1 = @version.major();
+let major2 = @version.major;
+
+write major1 = major2;
+
+/*[OUTPUT]
+true
+[OUTPUT]*/
+
+

@@ -1708,33 +1708,35 @@ SValue Script::builtin_function_call( bool& success, const string& name )
     auto fnum = fmap.find( name );
     if( fnum != fmap.end() ) {
         success = true;
+        StdStrVec quals = get_qualifiers( GetToken::next );
+        SValueVec args = get_args( GetToken::current );
         switch( fnum->second )
         {
-        case f_if: return at_if();
-        case f_error: return at_error();
-        case f_string: return at_string();
-        case f_quote: return at_quote();
-        case f_field: return at_field();
-        case f_range: return at_range();
-        case f_rlist: return at_rlist();
-        case f_number: return at_number();
-        case f_float: return at_float();
-        case f_read: return at_read();
-        case f_filesys: return at_filesys();
-        case f_version: return at_version();
+        case f_if: return at_if( args );
+        case f_error: return at_error( args );
+        case f_string: return at_string( args );
+        case f_quote: return at_quote( args );
+        case f_field: return at_field( args );
+        case f_range: return at_range( args );
+        case f_rlist: return at_rlist( args );
+        case f_number: return at_number( args );
+        case f_float: return at_float( args );
+        case f_read: return at_read( quals, args );
+        case f_filesys: return at_filesys( quals, args );
+        case f_version: return at_version( quals );
         case f_low:
         case f_high:
         case f_span:
         case f_size:
         case f_envelope:
         case f_type:
-        case f_object: return do_at_property( name );
-        case f_global: return at_global();
-        case f_load_blob: return at_load_blob();
-        case f_min: return at_min();
-        case f_max: return at_max();
-        case f_blob: return at_blob();
-        case f_count: return at_count();
+        case f_object: return do_at_property( name, args );
+        case f_global: return at_global( quals );
+        case f_load_blob: return at_load_blob( quals, args );
+        case f_min: return at_min( args );
+        case f_max: return at_max( args );
+        case f_blob: return at_blob( quals, args );
+        case f_count: return at_count( args );
         }
         return SValue::create_error( "Built-in hics function error." );
     }
@@ -1840,9 +1842,8 @@ SValue glich::Script::builtin_command_call( bool& success, const std::string& na
 // result is 'a' if 'c' is true, or 'b' if 'c' is false.
 // Equivalent to the statement:
 // function if(c,a,b) { if c result=a; else result=b; endif }
-SValue Script::at_if()
+SValue Script::at_if( const SValueVec& args )
 {
-    SValueVec args = get_args( GetToken::next );
     if( args.size() != 3 ) {
         return SValue::create_error( "@if requires 3 arguments." );
     }
@@ -1860,10 +1861,8 @@ SValue Script::at_if()
 // If prompt is given, it is output to stdout first,
 // then input is read from stdin until a newline.
 // The result is always a string.
-SValue Script::at_read()
+SValue Script::at_read( const StdStrVec& quals, const SValueVec& args )
 {
-    StdStrVec quals = get_qualifiers( GetToken::next );
-    SValueVec args = get_args( GetToken::current );
     string prompt;
     if( args.size() > 0 && args[0].type() == SValue::Type::String ) {
         prompt = args[0].get_str();
@@ -1883,10 +1882,8 @@ SValue Script::at_read()
     return SValue( line );
 }
 
-SValue glich::Script::at_load_blob()
+SValue Script::at_load_blob( const StdStrVec& quals, const SValueVec& args )
 {
-    StdStrVec quals = get_qualifiers( GetToken::next );
-    SValueVec args = get_args( GetToken::current );
     string filename;
     if( args.size() > 0 && args[0].type() == SValue::Type::String ) {
         filename = args[0].get_str();
@@ -1901,18 +1898,15 @@ SValue glich::Script::at_load_blob()
     return SValue( blob );
 }
 
-SValue Script::at_filesys()
+SValue Script::at_filesys( const StdStrVec& quals, const SValueVec& args )
 {
-    StdStrVec quals = get_qualifiers( GetToken::next );
-    SValueVec args = get_args( GetToken::current );
     return action_at_filesys( quals, args );
 }
 
 // Return an error value
 // @error( message = "" )
-SValue Script::at_error()
+SValue Script::at_error( const SValueVec& args )
 {
-    SValueVec args = get_args( GetToken::next );
     string mess;
     if( args.size() > 0 && args[0].type() == SValue::Type::String ) {
         mess = args[0].get_str();
@@ -1920,24 +1914,22 @@ SValue Script::at_error()
     return SValue::create_error( mess );
 }
 
-SValue Script::at_string()
+SValue Script::at_string( const SValueVec& args )
 {
-    SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
         return SValue::create_error( "Function @string requires one argument." );
     }
     return SValue( args[0].as_string());
 }
 
-SValue Script::at_quote()
+SValue Script::at_quote( const SValueVec& args )
 {
-    SValue value = at_string();
+    SValue value = at_string( args );
     return SValue( string_to_quote( value.get_str() ) );
 }
 
-SValue Script::at_field()
+SValue Script::at_field( const SValueVec& args )
 {
-    SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
         return SValue::create_error( "Function @field requires one argument." );
     }
@@ -1986,9 +1978,8 @@ SValue Script::at_field()
     return value;
 }
 
-SValue Script::at_range()
+SValue Script::at_range( const SValueVec& args )
 {
-    SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
         return SValue::create_error( "@range requires one or two arguments." );
     }
@@ -2040,9 +2031,8 @@ SValue Script::at_range()
     return value;
 }
 
-SValue Script::at_rlist()
+SValue Script::at_rlist( const SValueVec& args )
 {
-    SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
         return SValue::create_error( "@rlist requires one or two arguments." );
     }
@@ -2089,9 +2079,8 @@ SValue Script::at_rlist()
     return SValue( rlist );
 }
 
-SValue Script::at_number()
+SValue Script::at_number( const SValueVec& args )
 {
-    SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
         return SValue::create_error( "@number requires one or two arguments." );
     }
@@ -2136,9 +2125,8 @@ SValue Script::at_number()
     return value;
 }
 
-SValue Script::at_float()
+SValue Script::at_float( const SValueVec& args )
 {
-    SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
         return SValue::create_error( "@float requires one or two arguments." );
     }
@@ -2188,9 +2176,8 @@ SValue Script::at_float()
     return value;
 }
 
-SValue Script::at_version()
+SValue Script::at_version( const StdStrVec& quals )
 {
-    StdStrVec quals = get_qualifiers( GetToken::next );
     if( !quals.empty() ) {
         if( quals[0] == "number" ) {
             return glc_version_number;
@@ -2205,9 +2192,8 @@ SValue Script::at_version()
     return glc_version;
 }
 
-SValue Script::do_at_property( const string& property )
+SValue Script::do_at_property( const string& property, const SValueVec& args )
 {
-    SValueVec args = get_args( GetToken::next );
     if( args.empty() ) {
         return SValue::create_error( "Function @span requires one argument." );
     }
@@ -2216,9 +2202,8 @@ SValue Script::do_at_property( const string& property )
     return value;
 }
 
-SValue Script::at_global()
+SValue Script::at_global( const StdStrVec& quals )
 {
-    StdStrVec quals = get_qualifiers( GetToken::next );
     if( quals.empty() ) {
         return SValue::create_error( "Global name required." );
     }
@@ -2253,10 +2238,8 @@ SValue Script::com_save_blob()
     return SValue();
 }
 
-SValue glich::Script::at_min()
+SValue glich::Script::at_min( const SValueVec& args )
 {
-    StdStrVec quals = get_qualifiers( GetToken::next );
-    SValueVec args = get_args( GetToken::current );
     if( args.size() != 2 ) {
         return SValue::create_error( "Function @min requires two arguments." );
     }
@@ -2272,10 +2255,8 @@ SValue glich::Script::at_min()
     return result.get_bool() ? args[0] : args[1];
 }
 
-SValue glich::Script::at_max()
+SValue glich::Script::at_max( const SValueVec& args )
 {
-    StdStrVec quals = get_qualifiers( GetToken::next );
-    SValueVec args = get_args( GetToken::current );
     if( args.size() != 2 ) {
         return SValue::create_error( "Function @max requires two arguments." );
     }
@@ -2295,10 +2276,8 @@ SValue glich::Script::at_max()
 // @blob.type( data )
 // 'type' is an optional qualifier: file, mp3, mp4, jpeg (or jpg), png.
 // If omitted or not recognised, the blob type is unknown.
-SValue Script::at_blob()
+SValue Script::at_blob( const StdStrVec& quals, const SValueVec& args )
 {
-    StdStrVec quals = get_qualifiers( GetToken::next );
-    SValueVec args = get_args( GetToken::current );
     if( args.empty() || args[0].type() != SValue::Type::String ) {
         return SValue::create_error( "Function @blob requires a string argument." );
     }
@@ -2311,10 +2290,8 @@ SValue Script::at_blob()
 
 // Return an exclusive range value, similar to Python range() function:
 // @ex:range( stop ) or @ex:range( start, stop )
-SValue glich::Script::at_count()
+SValue glich::Script::at_count( const SValueVec& args )
 {
-    StdStrVec quals = get_qualifiers( GetToken::next );
-    SValueVec args = get_args( GetToken::current );
     Field start = 0, end = 0;
     bool success = false;
     if( args.size() == 1 ) {
