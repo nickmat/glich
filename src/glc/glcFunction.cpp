@@ -51,7 +51,7 @@ SValue Function::run( StdStrVec& qual, SValueVec& args, std::ostream& out ) cons
     return value;
 }
 
-SValue glich::Function::run( StdStrVec& qual, SValueVec& args ) const
+SValue Function::run( StdStrVec& qual, SValueVec& args ) const
 {
     std::ostringstream sout;
     SValue value = run( qual, args, sout );
@@ -65,6 +65,7 @@ SValue glich::Function::run( StdStrVec& qual, SValueVec& args ) const
 
 SValue Function::run( const SValue* left, StdStrVec& qual, SValueVec& args, std::ostream& out ) const
 {
+    assert( left != nullptr );
     std::istringstream iss( m_script );
     glc().push_store();
     glc().create_local( "result" );
@@ -72,7 +73,6 @@ SValue Function::run( const SValue* left, StdStrVec& qual, SValueVec& args, std:
     SValue value = *left;
     glc().update_local( "this", value );
 
-    assert( left != nullptr );
     string ocode = left->get_object_code();
     assert( !ocode.empty() );
     const Object* obj = glc().get_object( ocode );
@@ -86,7 +86,7 @@ SValue Function::run( const SValue* left, StdStrVec& qual, SValueVec& args, std:
     return value;
 }
 
-SValue glich::Function::run( const SValue* left, StdStrVec& qual, SValueVec& args ) const
+SValue Function::run( const SValue* left, StdStrVec& qual, SValueVec& args ) const
 {
     std::ostringstream sout;
     SValue value = run( left, qual, args, sout );
