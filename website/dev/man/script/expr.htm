@@ -120,7 +120,7 @@ Promotion and demotion happen automatically and are usually invisible.</p>
 <tr><td><a href="#comparison-operations">Comparison</a></td><td class='code'><b>= &lt;&gt; &lt; &lt;= &gt; &gt;=</b></td><td>any type</td><td>Equality and magnitude comparisons</td></tr>
 <tr><td><a href="#boolean-operations">Boolean</a></td><td class='code'><b>not and or xor</b></td><td>boolean type</td><td>Logical operations</td></tr>
 <tr><td><a href="#subscript-operations">Subscript</a></td><td class='code'><b>[] .</b></td><td>rlist and object</td><td>Access elements by index or name</td></tr>
-<tr><td><a href="#function-calls">Functions</a></td><td class='code'><b>@</b></td><td>function and object</td><td>Function calls</td></tr>
+<tr><td><a href="#function-operator">Functions</a></td><td class='code'><b>@</b></td><td>function and object</td><td>Function calls</td></tr>
 </table>
 
 <h2 id="arithmetic-operations">Arithmetic Operations</h2>
@@ -426,7 +426,7 @@ Promotion and demotion happen automatically and are usually invisible.</p>
 <tr><td class='example'>50 % 10.0</td><td class='example'>Error</td></tr>
 <tr><td class='example'>50 % 11</td><td class='example'>6</td></tr>
 <tr><td class='example'>-7 % 2</td><td class='example'>1</td></tr>
-<tr><td class='example'>infinity % 999</td><td class='example'>0</td></tr>
+<tr><td class='example'>infinity % 999</td><td class='example'>?</td></tr>
 <tr><td class='example'>10 % infinity</td><td class='example'>Error</td></tr>
 <tr><td class='example'>19 % 0</td><td class='example'>Error</td></tr>
 </table>
@@ -861,54 +861,151 @@ let v = "second";</td></tr>
  <tr><td class='example'>@get_object.qualifier.member</td><td>Error (ambiguous)</td></tr>
 </table>
 
-<h2>Function Operator</h2>
-<table class='basic'>
-<tr><th>Operator</th><th>Name</th><th>Use Type</th><th>Result Type</th></tr>
-<tr><td class='code'>@</td><td>Unary function.qualifier( arguments )</td><td class='example'><b>@</b> function_name</td><td class='example'>value</td></tr>
-<tr><td class='code'>@</td><td>Object function.qualifier( arguments )</td><td class='example'>object_type <b>@</b> object_function_name</td><td class='example'>value</td></tr>
-</table>
+<h2 id="function-operator">Function Operator (@)</h2>
+<P>
+    Functions are introduced using the @ operator.
+    This places functions in a separate namespace from variables,
+    object members and other named values.
+</P>
 <p>
- The unitary function operator introduces either a built-in
- or a user defined function.
+    Using a separate namespace avoids ambiguity
+    and allows the same name to be used for different purposes:
 </p>
+<table class='basic'>
+<tr><th>Example</th><th>Result</th></tr>
+ <tr><td class='example'>let date = "sep2026";
+@date( date )</td><td class='example'>2461285..2461314</td></tr>
+</table>
+
+<h3>Function Syntax</h3>
 
 <p>
- User defined functions first have to be defined using the function statement.
- They can then be called in an expression using the <b>at '@'</b> operator.
-</p>
-<p>
- When defining a function, it has an additional local variable: <b>result</b>.
- When the function is used in an expression,
- its value is that of the 'result' variable.
+A function specification has the general form:
 </p>
 <table class='basic'>
-<tr><th>Example</th><th>Result</th></tr><!-- See function008.hcs test file -->
- <tr><td class='example'>function power(number, power) {
+ <tr><td class='code'>@name.qualifier(args)
+object@name.qualifier(args)</td></tr>
+</table>
+<p>
+    where:
+</p>
+<ul>
+<li><code>name</code> identifies the function,</li>
+<li><code>qualifier</code> is an optional qualifier, multiple qualifiers may be given.</li>
+<li><code>args</code> is an optional comma-separated list of arguments.</li>
+<li><code>object</code> for the binary operator, is the object on which the function is called.</li>
+</ul>
+<p>
+    A qualifier is a string value associated with a function call. When the
+    qualifier text conforms to the rules for a name, the quotes may be omitted.
+    If a qualifier is held in a variable or requires an expression to
+    calculate it then parentheses are used.
+</p>
+<p>
+    It is also possible to use an integer as a qualifier, it will be stringified before use.
+</p>
+<table class='basic'>
+<tr><th colspan="3">Example</th></tr>
+ <tr><td class='example'>@text.g:dmy(today)</td><td class='example'>@text."g:dmy"(today)</td><td class='example'>@text.("g:"+fmt)(today)</td></tr>
+ <tr><td class='example'>@report.html(data)</td><td class='example'>@report."html"(data)</td><td class='example'>@report.(fmt)(data)</td></tr
+ <tr><td class='example'>@read.text:note</td><td class='example'>@read."text:note"</td><td class='example'>@read.("text:" + "note")</td></tr>
+ <tr><td class='example'>@date.7("Victoria")</td><td class='example'>@date."7"("Victoria")</td><td class='example'>@date.(5+2)("Victoria")</td></tr>
+</table>
+
+<p>
+    On calling, both qualifiers and arguments may be omitted,
+    if values are expected, default values are used.
+    Empty parentheses are optional for calls that do not use arguments.
+</p>
+
+<h3 id="unary-functions">Unary Functions</h3>
+<p>
+    Functions may be built into Glich or created by the user using the
+    <code>function</code> statement.
+    Regardless of how a function is defined, it is called using the same syntax.
+</p>
+<table class='basic'>
+<tr><th>Unary Example</th><th>Result</th></tr>
+ <tr><td class='example'>@if(5>=0, "Pos", "Neg")</td><td class='example'>Pos</td></tr>
+ <tr><td class='example'>@version</td><td class='example'>V0.3.0</td></tr>
+ <tr><td class='example'>@version.major</td><td class='example'>0</td></tr>
+ <tr><td class='example'>@version.major()</td><td class='example'>0</td></tr>
+ <tr><td class='example'>@type(5..10)</td><td class='example'>"range"</td></tr>
+ <tr><td class='example'>@text.g:dmy(2461350) /* Hics extension */</td><td class='example'>"5 Nov 2026"</td></tr>
+ <tr><td class='example'>function power(number, power = 2) {
     result = 1;
-    do {
-        while power > 0;
+    for i in @count(power) {
         result *= number;
-        power -= 1;
     };
-};</td><td class='example'></td></tr>
- <tr><td class='example'>4 * @power(2,4) + 10</td><td class='example'>74</td></tr>
+};
+write @power(3) nl;
+for i in 0..8 {
+    write 2+"^"+i+" = "+@power(2, i) nl;
+};
+</td><td class='example'>9
+2^0 = 1
+2^1 = 2
+2^2 = 4
+2^3 = 8
+2^4 = 16
+2^5 = 32
+2^6 = 64
+2^7 = 128
+2^8 = 256
+</td></tr>
+</table>
+
+<h3 id="object-functions">Object Functions (Binary @)</h3>
+<p>
+    Object functions may also be built into Glich and available for all objects
+    or defined as part of an object definition.
+    Regardless of how a function is defined, it is called using the same syntax.
+</p>
+
+<table class='basic'>
+<tr><th>Binary Example</th><th>Result</th></tr>
+<tr><td class='example'>object pair { values first second; };
+object list {
+    name "List of Key, Value pairs";
+    function append.key( value ) {
+        this[this@size] = {pair key, value};
+        result = this;
+    };
+    function sum {
+        result = 0;
+        for p in this {
+            result += p.second;
+        };
+    };
+};
+let box = {list {pair "pear", 10}};
+box @= append.apple(2);
+box @= append.orange(5);
+write box@obj:list nl;
+write "Items in box = " + box@sum nl;
+<td class='example'>[0] = {pair "pear", 10}
+[1] = {pair "apple", 2}
+[2] = {pair "orange", 5}
+Items in box = 17
+</td></tr>
+ <tr><td class='example'>{: 4, 7, 10}@size</td><td class='example'>3</td></tr>
+ <tr><td class='example'>{pair "Cats", 3}@obj:code</td><td class='example'>pair</td></tr>
+ <tr><td class='example'>{list {pair "Dogs", 5}}@obj:name</td><td class='example'>List of Key, Value pairs</td></tr>
 </table>
 
 <p>
- The object function operator is a function that uses the object on the left hand as input.
- The function may be a general object function that acts on all object types
- or a function defined as part of a named object.
+ The compound assignment form @= is equivalent to assigning
+ the result of an object function call back to the object.
+ The following two statements are equivalent:
 </p>
 <table class='basic'>
-<tr><th>Example</th><th>Result</th></tr><!-- See function008.hcs test file -->
- <tr><td class='example'>object pair {
-    values first second;
-    function sum {
-        result = first + second;
-    };
-};</td><td class='example'></td></tr>
- <tr><td class='example'>{pair 3, 4} @ sum</td><td class='example'>7</td></tr>
+ <tr><td class='code'>obj = obj@func(args);
+obj @= func(args);</td></tr>
 </table>
+<p>
+It is commonly used with object functions that return <code>this</code>
+allowing object values to be updated conveniently.
+</p>
 
 <h1>Operator Precedence</h1>
 <p>
@@ -921,7 +1018,7 @@ let v = "second";</td></tr>
 <tr><th>Operator</th><th>Name</th><th>Use</th><th>Result</th></tr>
 <tr><td class='code'>()</td><td>Parenthesized expression</td><td class='example'><b>(</b> expr <b>)</b></td><td class='example'>value</td></tr>
 <tr><td class='code' colspan='4'></td></tr>
-<tr><td class='code'>{}</td><td>Object</td><td class='example'><b>{sig</b> value, ...<b>}</b></td><td class='example'>object_value</td></tr>
+<tr><td class='code'>{}</td><td>Object</td><td class='example'><b>{code</b> value, ...<b>}</b></td><td class='example'>object_value</td></tr>
 <tr><td class='code'>@</td><td>Unary Function</td><td class='example'><b>@</b>name
 <b>@</b>name<b>(</b>expr, ...<b>)</b>
 <b>@</b>name<b>.</b>qualifier
@@ -968,10 +1065,12 @@ object_value<b>@</b>name<b>.</b>qualifier<b>(</b>expr, ...<b>)</b>
 <tr><td class='code'>&gt;</td><td>Greater than</td><td class='example'>value <b>&gt;</b> value</td><td class='example'>bool_value</td></tr>
 <tr><td class='code'>&gt;=</td><td>Greater than or equal</td><td class='example'>value <b>&gt;=</b> value</td><td class='example'>bool_value</td></tr>
 <tr><td class='code'>=</td><td>Equal</td><td class='example'>value <b>=</b> value</td><td class='example'>bool_value</td></tr>
-<tr><td class='code'>&lt;&gt;</td><td>Not equal</td><td class='example'>value <b>&lt;&gt;</b> value</td><td class='example'>bool_value</td></tr>
+<tr><td class='code'>&lt;&gt;
+!=</td><td>Not equal</td><td class='example'>value <b>&lt;&gt;</b> value</td><td class='example'>bool_value</td></tr>
 <tr><td class='code' colspan='4'></td></tr>
 <tr><td class='code'>and</td><td>Logical and</td><td class='example'>bool_value <b>and</b> bool_value</td><td class='example'>bool_value</td></tr>
 <tr><td class='code'>or</td><td>Logical inclusive or</td><td class='example'>bool_value <b>or</b> bool_value</td><td class='example'>bool_value</td></tr>
+<tr><td class='code'>xor</td><td>Logical exclusive or</td><td class='example'>bool_value <b>xor</b> bool_value</td><td class='example'>bool_value</td></tr>
 </table>
 
 
