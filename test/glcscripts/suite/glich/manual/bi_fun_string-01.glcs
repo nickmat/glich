@@ -1,0 +1,33 @@
+// bi_fun_string-01.glcs  Verify @string built-in function.
+// Example in dev/man/script/bi-functions.htm.
+
+
+write nl;
+write @string( null ) nl;
+write @string( 1 = 2 ) nl;
+write @string( 123n ) nl;
+write @string( 345f ) nl;
+write @string( 1.2 ) nl;
+write @string( 10 .. 20 ) nl;
+write @string( 50 | 5 .. 10 ) nl;
+write @string( {: ,11} ) nl;
+write @string( @error( "Test" ) ) nl;
+write @string( "Text" ) nl;
+write @string( "say ""hello""" ) nl;
+
+/*[OUTPUT]
+
+null
+false
+123
+345
+1.2
+10..20
+5..10 | 50
+{: null, 11}
+Error file:bi_fun_string-01 (14): Test
+
+Text
+say "hello"
+
+[OUTPUT]*/

@@ -1,0 +1,15 @@
+// bi_fun_error-01.glcs  Verify @error built-in function.
+// Example in dev/man/script/bi-functions.htm.
+
+let age = 150;
+
+write nl;
+write @error( "Age is negative." ) nl;
+write @error( "Age of " + age + " is too high." ) nl;
+
+/*[OUTPUT]
+
+Error file:bi_fun_error-01 (7): Age is negative.
+Error file:bi_fun_error-01 (8): Age of 150 is too high.
+
+[OUTPUT]*/
