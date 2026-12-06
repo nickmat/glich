@@ -68,15 +68,13 @@
   write "&lt;b&gt;" + mess + "&lt;/b&gt;";
 };</td></tr>
 <tr><td class='code'><a href='let.htm'><b>constant</b></a></td><td>Create a constant value.</td><td class='example'>constant tau = pi * 2;</td></tr>
-<tr><td class='code'><a href='do.htm'><b>do</b></a></td><td>Loop through a script until a condition is met.</td><td class='example'>do {
-  while y &lt;= 2015;
-  write "1 Jan " + y nl;
-  y += 1;
-};</td></tr>
 <tr><td class='code'><a href='exit.htm'><b>exit</b></a></td><td>Stop running a script, command, function or do loop.</td><td class='example'>exit;</td></tr>
 
 <tr><td class='code'><a href='file.htm'><b>file</b></a></td><td>Define a file object for input and output.</td><td class='example'>file test append "text.txt";</td></tr>
 
+<tr><td class='code'><a href='for.htm'><b>for</b></a></td><td>Loop through a script until a condition is met.</td><td class='example'>for y in 2010..2015 {
+  write "1 Jan " + y nl;
+};</td></tr>
 <tr><td class='code'><a href='function.htm'><b>function</b></a></td><td>Define a Function which can be used in an expression.</td><td class='example'>function double( x ) {
   result = x * 2;
 };</td></tr>
