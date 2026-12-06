@@ -1,0 +1,23 @@
+// binary_fun001.glcs Test binary function expressions.
+
+object pair {
+    name "Pair of values";
+    values first second;
+};
+let p = {pair 1, 2};
+
+write nl;
+write {pair "Cats", 3} @ obj:code nl;
+write p@obj:name nl;
+write p@size nl;
+
+
+/*[OUTPUT]
+
+pair
+Pair of values
+2
+
+[OUTPUT]*/
+
+
