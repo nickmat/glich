@@ -1,0 +1,46 @@
+// expr_obj_func-01.glcs  Verify binary function expressions.
+// Example in dev\man\script\expr.htm.
+
+write nl;
+
+// User-defined functions
+object pair { values first second; };
+object list {
+    name "List of Key, Value pairs";
+    function append.key( value ) {
+        this[this@size] = {pair key, value};
+        result = this;
+    };
+    function sum {
+        result = 0;
+        for p in this {
+            result += p.second;
+        };
+    };
+};
+
+let box = {list {pair "pear", 10}};
+box @= append.apple(2);
+box @= append.orange(5);
+write box@obj:list nl;
+write "Items in box = " + box@sum nl;
+
+write nl;
+// Built-in functions
+write {: 4, 7, 10}@size nl;
+write {pair "Cats", 3}@obj:code nl;
+write {list {pair "Dogs", 5}}@obj:name nl;
+
+
+/*[OUTPUT]
+
+[0] = {pair "pear", 10}
+[1] = {pair "apple", 2}
+[2] = {pair "orange", 5}
+Items in box = 17
+
+3
+pair
+List of Key, Value pairs
+
+[OUTPUT]*/

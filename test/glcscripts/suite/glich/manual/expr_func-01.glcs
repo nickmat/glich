@@ -1,0 +1,44 @@
+// expr_func-01.glcs  Verify unary function expressions.
+// Example in dev\man\script\expr.htm.
+
+write nl;
+// Built-in functions
+write @if(5>=0, "Pos", "Neg") nl;
+write @version.major nl;
+write @version.major() nl;
+write @type(5..10) nl;
+// Can't test Hics extension @text.g:dmy() because extension not available.
+// But include the code here for reference (it is an important use case).
+//write @text.g:dmy(2461350) /* Hics extension */ nl;
+
+// User-defined functions
+function power(number, power = 2) {
+    result = 1;
+    for i in @count(power) {
+        result *= number;
+    };
+};
+
+write @power(3) nl;
+for i in 0..8 {
+    write 2+"^"+i+" = "+@power(2, i) nl;
+};
+
+/*[OUTPUT]
+
+Pos
+0
+0
+range
+9
+2^0 = 1
+2^1 = 2
+2^2 = 4
+2^3 = 8
+2^4 = 16
+2^5 = 32
+2^6 = 64
+2^7 = 128
+2^8 = 256
+
+[OUTPUT]*/
