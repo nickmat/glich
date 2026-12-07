@@ -1648,10 +1648,13 @@ SValueVec Script::get_args( GetToken get )
         for( ;; ) {
             token = m_ts.next();
             SValue arg;
-            if( token.type() != SToken::Type::Comma && token.type() != SToken::Type::Rbracket ) {
-                arg = expr( GetToken::current );
+            if( token.type() == SToken::Type::Comma ) {
+                args.push_back( arg ); // null argument.
             }
-            args.push_back( arg );
+            else if( token.type() != SToken::Type::Rbracket ) {
+                arg = expr( GetToken::current );
+                args.push_back( arg );
+            }
             token = current_token();
             if( token.type() == SToken::Type::Rbracket ||
                 token.type() == SToken::Type::End )
