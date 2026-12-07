@@ -125,6 +125,7 @@ namespace glich {
         SValue at_max( const SValueVec& args );
         SValue at_blob( const StdStrVec& quals, const SValueVec& args );
         SValue at_count( const SValueVec& args );
+        SValue at_is( const StdStrVec& quals, const SValueVec& args );
 
         SValue get_value_var( const std::string& name );
         virtual SValue get_builtin_var( bool& success, const std::string& name );

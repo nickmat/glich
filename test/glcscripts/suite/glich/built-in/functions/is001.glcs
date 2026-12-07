@@ -1,0 +1,31 @@
+// is001.glcs Test @is.type function.
+
+write nl;
+write "number:", @is.number(1n), @is.number(1f), @is.number("string") nl;
+write "field:", @is.field(1f), @is.field(1n), @is.field("string") nl;
+write "range:", @is.range(1..5), @is.range(1), @is.range(?..5), @is.range("string") nl;
+write "rlist:", @is.rlist( 1 | 3..5 ), @is.rlist(3..5), @is.rlist(1), @is.rlist("string") nl;
+write "float:", @is.float(1.0), @is.float(nan), @is.float(1), @is.float(?) nl;
+write "string:", @is.string("string"), @is.string(123) nl;
+write "bool:", @is.bool(true), @is.bool(false), @is.bool(1) nl;
+write "object:", @is.object({: 1, 2}), @is.object(1) nl;
+write "blob:", @is.blob(@blob("data")), @is.blob(blob), @is.blob("data") nl;
+write "null:", @is.null(null), @is.null(1) nl;
+write "error:", @is.error(@error("Test")), @is.error("Test") nl;
+
+
+/*[OUTPUT]
+
+number:, true, true, false
+field:, true, true, false
+range:, true, true, false, false
+rlist:, true, true, true, false
+float:, true, true, false, false
+string:, true, false
+bool:, true, true, false
+object:, true, false
+blob:, true, true, false
+null:, true, false
+error:, true, false
+
+[OUTPUT]*/

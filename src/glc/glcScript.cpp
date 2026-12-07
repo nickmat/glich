@@ -1693,7 +1693,7 @@ SValue Script::builtin_function_call( bool& success, const string& name )
     enum f {
         f_if, f_error, f_string, f_quote, f_field, f_range, f_rlist, f_number, f_float, f_read, f_filesys,
         f_version, f_low, f_high, f_span, f_size, f_envelope, f_type, f_object, f_global, f_load_blob,
-        f_min, f_max, f_blob, f_count
+        f_min, f_max, f_blob, f_count, f_is
     };
     const static std::map<string, f> fmap = {
         { "if", f_if }, { "error", f_error }, { "string", f_string }, { "quote", f_quote }, { "field", f_field },
@@ -1702,7 +1702,7 @@ SValue Script::builtin_function_call( bool& success, const string& name )
         { "high", f_high }, { "span", f_span }, { "size", f_size }, { "envelope", f_envelope },
         { "type", f_type }, { "object", f_object }, { "global", f_global }, { "load:blob", f_load_blob },
         { "min", f_min }, { "max", f_max }, { "blob", f_blob },
-        { "count", f_count }
+        { "count", f_count }, { "is", f_is }
     };
 
     auto fnum = fmap.find( name );
@@ -1737,6 +1737,7 @@ SValue Script::builtin_function_call( bool& success, const string& name )
         case f_max: return at_max( args );
         case f_blob: return at_blob( quals, args );
         case f_count: return at_count( args );
+        case f_is: return at_is( quals, args );
         }
         return SValue::create_error( "Built-in hics function error." );
     }
@@ -2320,6 +2321,102 @@ SValue glich::Script::at_count( const SValueVec& args )
         return SValue( RList() ); // Empty RList.
     }
     return SValue( Range(start, end - 1) );
+}
+
+SValue glich::Script::at_is( const StdStrVec& quals, const SValueVec& args )
+{
+    if( quals.size() != 1 ) {
+        return SValue::create_error( "Function @is requires one qualifier." );
+    }
+    if( args.size() != 1 ) {
+        return SValue::create_error( "Function @is requires one argument." );
+    }
+    if( quals[0] == "number" ) {
+        if( args[0].type() == SValue::Type::Number ) {
+            return SValue( true );
+        }
+        if( args[0].type() == SValue::Type::field &&
+            args[0].get_field() < f_maximum && args[0].get_field() > f_minimum ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "field" ) {
+        if( args[0].type() == SValue::Type::field ) {
+            return SValue( true );
+        }
+        if( args[0].type() == SValue::Type::Number &&
+            args[0].get_number() < f_maximum && args[0].get_number() > f_minimum ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "range" ) {
+        if( args[0].type() == SValue::Type::range ||
+            args[0].type() == SValue::Type::field ) {
+            return SValue( true );
+        }
+        if( args[0].type() == SValue::Type::Number &&
+            args[0].get_number() < f_maximum && args[0].get_number() > f_minimum ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "rlist" ) {
+        if( args[0].type() == SValue::Type::rlist ||
+            args[0].type() == SValue::Type::range ||
+            args[0].type() == SValue::Type::field ) {
+            return SValue( true );
+        }
+        if( args[0].type() == SValue::Type::Number &&
+            args[0].get_number() < f_maximum && args[0].get_number() > f_minimum ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "float" ) {
+        if( args[0].type() == SValue::Type::Float ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "string" ) {
+        if( args[0].type() == SValue::Type::String ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "bool" ) {
+        if( args[0].type() == SValue::Type::Bool ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "object" ) {
+        if( args[0].type() == SValue::Type::Object ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "blob" ) {
+        if( args[0].type() == SValue::Type::blob ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "null" ) {
+        if( args[0].type() == SValue::Type::Null ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    if( quals[0] == "error" ) {
+        if( args[0].type() == SValue::Type::Error ) {
+            return SValue( true );
+        }
+        return SValue( false );
+    }
+    return SValue::create_error( "Function @is requires a valid qualifier." );
 }
 
 SValue Script::get_value_var( const string& name )
